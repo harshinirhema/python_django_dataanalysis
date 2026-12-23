@@ -1,0 +1,72 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Matplotlib</title>
+    <a href="/">Home</a>
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+
+</head>
+
+<body>
+
+    <h1>MATPLOTLIB LINE CHART</h1>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <h3>Select X-Axis</h3>
+
+        <select name="x_column">
+
+            {% for column in x_columns %}
+
+                <option value="{{ column }}">
+                    {{ column }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+        <h3>Select Y-Axis</h3>
+
+        <select name="y_column">
+
+            {% for column in y_columns %}
+
+                <option value="{{ column }}">
+                    {{ column }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+        <br><br>
+
+        <button type="submit">Generate Chart</button>
+
+    </form>
+
+    <h2>Chart Result</h2>
+
+    {% if chart_image %}
+
+        <img src="data:image/png;base64,{{ chart_image }}" width="700">
+
+    {% endif %}
+
+    <br><br>
+
+    
+
+</body>
+
+</html>
